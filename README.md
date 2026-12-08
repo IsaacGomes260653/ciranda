@@ -1,8 +1,29 @@
 # Ciranda
 
-Brechó online em que cada peça mostra quantas voltas já deu e quanto de água e carbono deixou de ser gasto. MVP da disciplina Análise e Projeto de Sistemas (CEUB, 2026.2).
+Brechó online em que cada peça mostra quantas voltas já deu e quanto de água e carbono deixou de ser gasto.
+Tem catálogo com arara 3D, sacola, reserva, Pix simulado, consignação e programa de pontos, tudo rodando no navegador.
+
+**Site no ar:** https://ciranda-seven.vercel.app
 
 ![Catálogo do Ciranda com a arara 3D](site/og.png)
+
+## Sumário
+
+- [Sobre o projeto](#sobre-o-projeto)
+- [O que o MVP faz](#o-que-o-mvp-faz)
+- [Perfis de demonstração](#perfis-de-demonstração)
+- [Tecnologias](#tecnologias)
+- [Como rodar](#como-rodar)
+- [Estrutura de pastas](#estrutura-de-pastas)
+- [Arquitetura](#arquitetura)
+- [Gerar o site de novo](#gerar-o-site-de-novo)
+- [Deploy](#deploy)
+- [Créditos](#créditos)
+- [English summary](#english-summary)
+
+## Sobre o projeto
+
+Projeto desenvolvido em grupo na disciplina **Análise e Projeto de Sistemas** do UniCEUB (Ciência da Computação, 2026.2). O MVP põe em prática os casos de uso, as regras de negócio e os diagramas de sequência da disciplina. O painel "Bastidores" mostra, em tempo real, as mensagens entre fronteira, controle e entidades.
 
 ## O que o MVP faz
 
@@ -10,7 +31,7 @@ Brechó online em que cada peça mostra quantas voltas já deu e quanto de água
 - Página da peça com visor 3D que gira.
 - Sacola, reserva de 30 minutos e pagamento por Pix (simulado).
 - Linha do tempo do pedido, etiqueta e rastreio (simulados).
-- Consignação: o fornecedor publica, a administradora aprova, o repasse é calculado.
+- Consignação: o fornecedor publica, a administradora aprova e o repasse é calculado.
 - Impacto ambiental por peça e programa de pontos.
 - Painel "Bastidores": mostra as mensagens entre fronteira, controle e entidades na ordem em que acontecem, como no diagrama de sequência.
 
@@ -24,21 +45,31 @@ Pix, entrega e banco de dados são simulados no navegador. Nenhuma compra é rea
 | Fornecedor | beatriz@ciranda.app | ciranda123 |
 | Administradora | lucia@ciranda.app | ciranda123 |
 
-No rodapé do site há um botão para restaurar os dados de demonstração.
+São contas fictícias, só para demonstração. No rodapé do site há um botão para restaurar os dados iniciais.
 
-## Rodar
+## Tecnologias
 
-Não precisa instalar nada. Sirva a pasta `site/`:
+| Parte | Tecnologia |
+| --- | --- |
+| Aplicação | HTML, CSS e JavaScript puro, sem framework |
+| Arara 3D e estúdio de fotos | React 19, three.js, TypeScript, Tailwind CSS 4 |
+| Empacotamento | esbuild (arara 3D) e um script Python que monta o site |
+| Persistência | `localStorage` do navegador |
+| Hospedagem | Vercel (site estático) |
+
+## Como rodar
+
+Não precisa instalar nada além do Python 3. O site já vem pronto na pasta `site/`:
 
 ```sh
+git clone https://github.com/IsaacGomes260653/ciranda.git
+cd ciranda
 python3 -m http.server 8000 --directory site
 ```
 
-## Deploy
+No Windows, use `python` em vez de `python3`. Depois, abra http://localhost:8000.
 
-O `vercel.json` da raiz já aponta a pasta `site/` como saída e configura cache e cabeçalhos. Na Vercel, importe o repositório com framework "Other" e sem comando de build. Em outro serviço de site estático, publique a pasta `site/`.
-
-## Estrutura
+## Estrutura de pastas
 
 ```
 site/            site pronto (gerado, versionado para facilitar o deploy)
@@ -51,7 +82,9 @@ src/app/         aplicação em JavaScript puro
 src/arara3d/     arara 3D e estúdio de fotos (React + three.js)
 src/estatico/    ícones e arquivos copiados como estão
 scripts/build.py gera site/ a partir de src/
+scripts/fotos.py renderiza de novo as fotos das peças
 marca/           logo e símbolo
+vercel.json      configuração de deploy, cache e cabeçalhos
 ```
 
 ## Arquitetura
@@ -68,10 +101,37 @@ O script junta os arquivos de `src/`, minifica (se o esbuild estiver instalado e
 
 As fotos das peças de demonstração já vêm renderizadas em `src/estatico/fotos/`, para o site funcionar mesmo em navegador sem WebGL. Se mudar as peças ou os modelos 3D, gere as fotos de novo com `python3 scripts/fotos.py` e rode o build outra vez.
 
+Para recompilar a arara 3D, veja [`src/arara3d/README.md`](src/arara3d/README.md).
+
+## Deploy
+
+O `vercel.json` da raiz já aponta a pasta `site/` como saída e configura cache e cabeçalhos. Na Vercel, importe o repositório com framework "Other" e sem comando de build. Em outro serviço de site estático, publique a pasta `site/`.
+
 ## Créditos
+
+O Ciranda é um **projeto em grupo**. Quem idealizou e projetou o sistema foi **Lucas Amaral Evangelista** ([@lucasamarale](https://github.com/lucasamarale)). O repositório original dele é [lucasamarale/ciranda](https://github.com/lucasamarale/ciranda).
+
+**Integrantes do grupo:**
+
+- Lucas Amaral Evangelista: idealização e projeto do sistema
+- Bruno Rodrigues dos Santos
+- Eduardo Clemente
+- Isaac Gomes de Moraes
+
+Esta é uma cópia publicada por Isaac Gomes de Moraes ([@IsaacGomes260653](https://github.com/IsaacGomes260653)), com autorização do Lucas. Ela mantém todo o histórico e a autoria dos commits originais e acrescenta melhorias minhas.
+
+**Bibliotecas e recursos de terceiros:**
 
 - Arara 3D: componente [Clothes Rack](https://ui.dimaac.com/components/clothes-rack), de DiMaac UI. O código-fonte do componente não está neste repositório; veja `src/arara3d/README.md`.
 - [three.js](https://threejs.org) e [React](https://react.dev).
 - Fontes: Bricolage Grotesque, Hanken Grotesk e DM Mono (SIL Open Font License).
 
-Projeto acadêmico do grupo Ciranda, CEUB, 2026.
+Projeto acadêmico do grupo Ciranda, UniCEUB, 2026.
+
+## English summary
+
+**Ciranda** is an online second-hand clothing store built as a group MVP for the *Systems Analysis and Design* course at UniCEUB (Brazil, 2026). Each item shows how many times it has been resold and how much water and CO₂ were saved. It features a 3D clothes rack (React + three.js), cart, 30-minute reservation, simulated Pix payment, consignment and a points program, all running in the browser with `localStorage`.
+
+The system was conceived and designed by [Lucas Amaral Evangelista](https://github.com/lucasamarale) (original repo: [lucasamarale/ciranda](https://github.com/lucasamarale/ciranda)). This copy is published with his permission, keeps the full original history, and adds my own improvements.
+
+Run it locally with `python3 -m http.server 8000 --directory site` and open http://localhost:8000.
