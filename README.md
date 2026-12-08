@@ -1,9 +1,13 @@
 # Ciranda
 
+[![CI](https://github.com/IsaacGomes260653/ciranda/actions/workflows/ci.yml/badge.svg)](https://github.com/IsaacGomes260653/ciranda/actions/workflows/ci.yml)
+
 Brechó online em que cada peça mostra quantas voltas já deu e quanto de água e carbono deixou de ser gasto.
 Tem catálogo com arara 3D, sacola, reserva, Pix simulado, consignação e programa de pontos, tudo rodando no navegador.
 
-**Site no ar:** https://ciranda-seven.vercel.app
+**Site no ar:** https://ciranda-seven.vercel.app (versão original do grupo, publicada pelo Lucas Amaral)
+
+As correções e os testes deste repositório (expiração da reserva, avisos de armazenamento e versionamento dos dados) ainda não estão no site publicado.
 
 ![Catálogo do Ciranda com a arara 3D](site/og.png)
 
@@ -14,6 +18,7 @@ Tem catálogo com arara 3D, sacola, reserva, Pix simulado, consignação e progr
 - [Perfis de demonstração](#perfis-de-demonstração)
 - [Tecnologias](#tecnologias)
 - [Como rodar](#como-rodar)
+- [Testes](#testes)
 - [Estrutura de pastas](#estrutura-de-pastas)
 - [Arquitetura](#arquitetura)
 - [Gerar o site de novo](#gerar-o-site-de-novo)
@@ -71,6 +76,26 @@ python3 -m http.server 8000 --directory site
 
 No Windows, use `python` em vez de `python3`. Depois, abra http://localhost:8000.
 
+## Testes
+
+Os testes usam o executor nativo do Node (`node:test`), sem instalar nada. Precisa do Node 22 ou mais novo:
+
+```sh
+node --test "test/*.test.js"
+```
+
+Eles carregam `src/app/dominio.js` num contexto isolado do Node, com `localStorage`, avisos e relógio simulados (`test/ambiente.js`), e cobrem:
+
+| Assunto | O que é conferido |
+| --- | --- |
+| Repasse (RN10) | Percentual da consignação sobre o preço praticado, arredondado para centavos |
+| Pontos | Crédito por fator de impacto e validade de 12 meses; peça sem fator não gera pontos; desconto limitado a 20% e ao saldo (RN22); débito e estorno |
+| Reserva (RN08) | Uma peça só pode ser reservada por um pedido; peças vendidas saem da sacola; a reserva vale 30 minutos e, vencida, devolve peças e pontos, inclusive quando a aba foi fechada e a página é aberta de novo |
+| Armazenamento | Aviso quando o navegador não consegue salvar os dados |
+| Versão dos dados | Dados de outra versão ou corrompidos recomeçam com aviso; dados da versão atual são mantidos |
+
+O [CI](.github/workflows/ci.yml) roda os testes a cada push e pull request e confere se `site/` está atualizada em relação a `src/`. Se mudar algo em `src/`, rode `python3 scripts/build.py` e faça commit da pasta `site/` junto.
+
 ## Estrutura de pastas
 
 ```
@@ -85,6 +110,8 @@ src/arara3d/     arara 3D e estúdio de fotos (React + three.js)
 src/estatico/    ícones e arquivos copiados como estão
 scripts/build.py gera site/ a partir de src/
 scripts/fotos.py renderiza de novo as fotos das peças
+test/            testes do domínio (node:test)
+.github/         CI (GitHub Actions)
 marca/           logo e símbolo
 vercel.json      configuração de deploy, cache e cabeçalhos
 ```
