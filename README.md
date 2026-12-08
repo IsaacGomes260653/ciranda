@@ -47,6 +47,8 @@ Pix, entrega e banco de dados são simulados no navegador. Nenhuma compra é rea
 
 São contas fictícias, só para demonstração. No rodapé do site há um botão para restaurar os dados iniciais.
 
+> **Sobre as senhas:** o hash de senha é simplificado porque esta é uma demonstração com todos os dados no navegador. Ele usa SHA-256 com um sal fixo e, em navegadores sem `crypto.subtle`, um hash simples de 32 bits. Isso evita guardar a senha em texto, mas não protege de verdade: qualquer pessoa com acesso ao navegador vê os dados. Num sistema real, a senha seria conferida num servidor, com um algoritmo lento e sal por usuário (Argon2, bcrypt ou PBKDF2).
+
 ## Tecnologias
 
 | Parte | Tecnologia |

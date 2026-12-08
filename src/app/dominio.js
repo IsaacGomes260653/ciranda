@@ -1,4 +1,5 @@
 const CHAVE = "ciranda-mvp-v4";
+const VERSAO_DADOS = 1;        // suba quando mudar o formato de db
 const MIN = 60 * 1000;
 const RESERVA_MIN = 30;          // RN08
 const SESSAO_MIN = 30;           // RN25
@@ -129,17 +130,29 @@ function semente() {
     { id: "X02", cliente: "U01", tipo: "credito", pontos: 113, pedido: "P-1002", em: t - 1 * DIA, expiraEm: t - 1 * DIA + 365 * DIA },
   ];
   usuarios[0].saldoDePontos = 148;
-  return { versao: 1, pecas, usuarios, fornecedores, consignacoes, pedidos, pagamentos, entregas, repasses, extratoPontos, ocorrencias: [], sacola: {}, sessao: null, seq: 1003 };
+  return { versao: VERSAO_DADOS, pecas, usuarios, fornecedores, consignacoes, pedidos, pagamentos, entregas, repasses, extratoPontos, ocorrencias: [], sacola: {}, sessao: null, seq: 1003 };
 }
 
 /* ------------------------------------------------------------ Repositorio (persistência) */
 let db;
+let falhaAoSalvar = false;
 const Repositorio = {
   carregar() {
-    try { const s = localStorage.getItem(CHAVE); if (s) { db = JSON.parse(s); return; } } catch (e) {}
-    db = semente();
+    let salvo = null, s = null;
+    try { s = localStorage.getItem(CHAVE); salvo = s && JSON.parse(s); } catch (e) {}
+    const valido = salvo && salvo.versao === VERSAO_DADOS && ["pecas", "usuarios", "pedidos"].every(k => Array.isArray(salvo[k]));
+    // shortcut: ainda não há formato antigo para migrar; quando VERSAO_DADOS subir, migre aqui em vez de recomeçar
+    db = valido ? salvo : semente();
+    if (s && !valido) toast("Os dados salvos neste navegador eram de outra versão do Ciranda e não puderam ser usados. Recomeçamos com os dados de demonstração.", "erro");
+    expirarReservas();
   },
-  salvar() { try { localStorage.setItem(CHAVE, JSON.stringify(db)); } catch (e) {} },
+  salvar() {
+    try { localStorage.setItem(CHAVE, JSON.stringify(db)); falhaAoSalvar = false; }
+    catch (e) {                    // cota cheia (fotos das peças ocupam muito) ou armazenamento bloqueado
+      if (!falhaAoSalvar) toast("Não deu para salvar: o armazenamento do navegador está cheio ou bloqueado. O que você fizer agora pode se perder ao recarregar a página.", "erro");
+      falhaAoSalvar = true;
+    }
+  },
   peca: (i) => db.pecas.find(p => p.id === i),
   pedido: (i) => db.pedidos.find(p => p.id === i),
   usuario: (i) => db.usuarios.find(u => u.id === i),
@@ -531,8 +544,7 @@ const FachadaDeCompra = {
 };
 
 /* ------------------------------------------------------------ rotina de expiração (servidor) */
-function rotina() {
-  if (!db) return;
+function expirarReservas() {      // RN08: também roda ao carregar, para valer mesmo com a aba fechada
   let mudou = false;
   db.pedidos.forEach(p => {
     if (["Em finalização", "Aguardando pagamento"].includes(p.situacao) && p.expiraEm && p.expiraEm < agora()) {
@@ -540,6 +552,11 @@ function rotina() {
       if (db.sessao && db.sessao.usuario === p.cliente) toast(`O prazo de 30 minutos do pedido ${p.id} acabou. As peças voltaram ao catálogo.`, "erro");
     }
   });
+  return mudou;
+}
+function rotina() {
+  if (!db) return;
+  const mudou = expirarReservas();
   if (db.sessao && agora() - db.sessao.ultimaAtividade > SESSAO_MIN * MIN) { Autenticacao.sair("Sua sessão expirou depois de 30 minutos sem uso. Entre de novo para continuar."); return; }
   document.querySelectorAll("[data-relogio]").forEach(el => {
     const r = Math.max(0, Number(el.dataset.relogio) - agora());
