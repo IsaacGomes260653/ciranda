@@ -136,8 +136,8 @@ function semente() {
 let db;
 const Repositorio = {
   carregar() {
-    try { const s = localStorage.getItem(CHAVE); if (s) { db = JSON.parse(s); return; } } catch (e) {}
-    db = semente();
+    try { const s = localStorage.getItem(CHAVE); db = s ? JSON.parse(s) : semente(); } catch (e) { db = semente(); }
+    expirarReservas();
   },
   salvar() { try { localStorage.setItem(CHAVE, JSON.stringify(db)); } catch (e) {} },
   peca: (i) => db.pecas.find(p => p.id === i),
@@ -531,8 +531,7 @@ const FachadaDeCompra = {
 };
 
 /* ------------------------------------------------------------ rotina de expiração (servidor) */
-function rotina() {
-  if (!db) return;
+function expirarReservas() {      // RN08: também roda ao carregar, para valer mesmo com a aba fechada
   let mudou = false;
   db.pedidos.forEach(p => {
     if (["Em finalização", "Aguardando pagamento"].includes(p.situacao) && p.expiraEm && p.expiraEm < agora()) {
@@ -540,6 +539,11 @@ function rotina() {
       if (db.sessao && db.sessao.usuario === p.cliente) toast(`O prazo de 30 minutos do pedido ${p.id} acabou. As peças voltaram ao catálogo.`, "erro");
     }
   });
+  return mudou;
+}
+function rotina() {
+  if (!db) return;
+  const mudou = expirarReservas();
   if (db.sessao && agora() - db.sessao.ultimaAtividade > SESSAO_MIN * MIN) { Autenticacao.sair("Sua sessão expirou depois de 30 minutos sem uso. Entre de novo para continuar."); return; }
   document.querySelectorAll("[data-relogio]").forEach(el => {
     const r = Math.max(0, Number(el.dataset.relogio) - agora());

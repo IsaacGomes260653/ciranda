@@ -1,6 +1,6 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { comSemente } = require("./ambiente");
+const { comSemente, criarAmbiente } = require("./ambiente");
 
 const DIA = 24 * 60 * 60 * 1000;
 
@@ -89,4 +89,16 @@ test("RN08: a reserva vale 30 minutos e, vencida, devolve peças e pontos", () =
   assert.equal(pedido.situacao, "Cancelado");
   assert.equal(api.Repositorio.peca("PC01").situacao, "Disponível");
   assert.equal(api.Repositorio.usuario("U01").saldoDePontos, 148);
+});
+
+test("RN08: reserva vencida com a aba fechada é liberada ao carregar os dados", () => {
+  const aba = comSemente();
+  aba.api.db.sacola.U01 = ["PC01"];
+  const { pedido } = aba.api.FachadaDeCompra.iniciarFinalizacao("U01");  // salva no localStorage
+
+  // a aba fecha; 31 minutos depois a página é aberta de novo
+  const { api } = criarAmbiente({ armazenado: Object.fromEntries(aba.dados), relogio: aba.ctx.relogio + 31 * aba.api.MIN });
+  api.Repositorio.carregar();
+  assert.equal(api.Repositorio.pedido(pedido.id).situacao, "Cancelado");
+  assert.equal(api.Repositorio.peca("PC01").situacao, "Disponível");
 });
