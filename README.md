@@ -5,7 +5,9 @@
 Brechó online em que cada peça mostra quantas voltas já deu e quanto de água e carbono deixou de ser gasto.
 Tem catálogo com arara 3D, sacola, reserva, Pix simulado, consignação e programa de pontos, tudo rodando no navegador.
 
-**Site no ar:** https://ciranda-seven.vercel.app
+**Site no ar:** https://ciranda-seven.vercel.app (versão original do grupo, publicada pelo Lucas Amaral)
+
+As correções e os testes deste repositório (expiração da reserva, avisos de armazenamento e versionamento dos dados) ainda não estão no site publicado.
 
 ![Catálogo do Ciranda com a arara 3D](site/og.png)
 
