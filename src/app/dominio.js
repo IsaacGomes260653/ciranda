@@ -134,12 +134,19 @@ function semente() {
 
 /* ------------------------------------------------------------ Repositorio (persistência) */
 let db;
+let falhaAoSalvar = false;
 const Repositorio = {
   carregar() {
     try { const s = localStorage.getItem(CHAVE); db = s ? JSON.parse(s) : semente(); } catch (e) { db = semente(); }
     expirarReservas();
   },
-  salvar() { try { localStorage.setItem(CHAVE, JSON.stringify(db)); } catch (e) {} },
+  salvar() {
+    try { localStorage.setItem(CHAVE, JSON.stringify(db)); falhaAoSalvar = false; }
+    catch (e) {                    // cota cheia (fotos das peças ocupam muito) ou armazenamento bloqueado
+      if (!falhaAoSalvar) toast("Não deu para salvar: o armazenamento do navegador está cheio ou bloqueado. O que você fizer agora pode se perder ao recarregar a página.", "erro");
+      falhaAoSalvar = true;
+    }
+  },
   peca: (i) => db.pecas.find(p => p.id === i),
   pedido: (i) => db.pedidos.find(p => p.id === i),
   usuario: (i) => db.usuarios.find(u => u.id === i),

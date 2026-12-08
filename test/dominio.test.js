@@ -102,3 +102,19 @@ test("RN08: reserva vencida com a aba fechada é liberada ao carregar os dados",
   assert.equal(api.Repositorio.pedido(pedido.id).situacao, "Cancelado");
   assert.equal(api.Repositorio.peca("PC01").situacao, "Disponível");
 });
+
+test("salvar: avisa uma vez quando o armazenamento do navegador está cheio", () => {
+  const amb = comSemente();
+  amb.ctx.cheio = true;
+  amb.api.Repositorio.salvar();
+  amb.api.Repositorio.salvar();
+  assert.equal(amb.avisos.length, 1);
+  assert.equal(amb.avisos[0].tipo, "erro");
+  assert.match(amb.avisos[0].texto, /salvar/);
+
+  amb.ctx.cheio = false;
+  amb.api.Repositorio.salvar();          // voltou a gravar
+  amb.ctx.cheio = true;
+  amb.api.Repositorio.salvar();          // falhou de novo: avisa de novo
+  assert.equal(amb.avisos.length, 2);
+});
