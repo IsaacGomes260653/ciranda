@@ -118,3 +118,31 @@ test("salvar: avisa uma vez quando o armazenamento do navegador está cheio", ()
   amb.api.Repositorio.salvar();          // falhou de novo: avisa de novo
   assert.equal(amb.avisos.length, 2);
 });
+
+test("versão dos dados: dados de versão antiga recomeçam com aviso", () => {
+  const { api, avisos } = criarAmbiente({ armazenado: { "ciranda-mvp-v4": JSON.stringify({ versao: 0, pecas: [], usuarios: [], pedidos: [] }) } });
+  api.Repositorio.carregar();
+  assert.equal(api.db.versao, 1);
+  assert.ok(api.Repositorio.peca("PC01"));
+  assert.equal(avisos.length, 1);
+  assert.match(avisos[0].texto, /versão/);
+});
+
+test("versão dos dados: dados corrompidos recomeçam com aviso, sem quebrar", () => {
+  for (const salvo of ["{quebrado", "null", "[]"]) {
+    const { api, avisos } = criarAmbiente({ armazenado: { "ciranda-mvp-v4": salvo } });
+    api.Repositorio.carregar();
+    assert.ok(api.Repositorio.peca("PC01"), salvo);
+    assert.equal(avisos.length, 1, salvo);
+  }
+});
+
+test("versão dos dados: dados da versão atual são mantidos, sem aviso", () => {
+  const aba = comSemente();
+  aba.api.Repositorio.usuario("U01").saldoDePontos = 999;
+  aba.api.Repositorio.salvar();
+  const { api, avisos } = criarAmbiente({ armazenado: Object.fromEntries(aba.dados) });
+  api.Repositorio.carregar();
+  assert.equal(api.Repositorio.usuario("U01").saldoDePontos, 999);
+  assert.equal(avisos.length, 0);
+});

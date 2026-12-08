@@ -1,4 +1,5 @@
 const CHAVE = "ciranda-mvp-v4";
+const VERSAO_DADOS = 1;        // suba quando mudar o formato de db
 const MIN = 60 * 1000;
 const RESERVA_MIN = 30;          // RN08
 const SESSAO_MIN = 30;           // RN25
@@ -129,7 +130,7 @@ function semente() {
     { id: "X02", cliente: "U01", tipo: "credito", pontos: 113, pedido: "P-1002", em: t - 1 * DIA, expiraEm: t - 1 * DIA + 365 * DIA },
   ];
   usuarios[0].saldoDePontos = 148;
-  return { versao: 1, pecas, usuarios, fornecedores, consignacoes, pedidos, pagamentos, entregas, repasses, extratoPontos, ocorrencias: [], sacola: {}, sessao: null, seq: 1003 };
+  return { versao: VERSAO_DADOS, pecas, usuarios, fornecedores, consignacoes, pedidos, pagamentos, entregas, repasses, extratoPontos, ocorrencias: [], sacola: {}, sessao: null, seq: 1003 };
 }
 
 /* ------------------------------------------------------------ Repositorio (persistência) */
@@ -137,7 +138,12 @@ let db;
 let falhaAoSalvar = false;
 const Repositorio = {
   carregar() {
-    try { const s = localStorage.getItem(CHAVE); db = s ? JSON.parse(s) : semente(); } catch (e) { db = semente(); }
+    let salvo = null, s = null;
+    try { s = localStorage.getItem(CHAVE); salvo = s && JSON.parse(s); } catch (e) {}
+    const valido = salvo && salvo.versao === VERSAO_DADOS && ["pecas", "usuarios", "pedidos"].every(k => Array.isArray(salvo[k]));
+    // shortcut: ainda não há formato antigo para migrar; quando VERSAO_DADOS subir, migre aqui em vez de recomeçar
+    db = valido ? salvo : semente();
+    if (s && !valido) toast("Os dados salvos neste navegador eram de outra versão do Ciranda e não puderam ser usados. Recomeçamos com os dados de demonstração.", "erro");
     expirarReservas();
   },
   salvar() {
