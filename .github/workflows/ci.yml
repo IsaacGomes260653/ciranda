@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  testes-e-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+
+      - name: Testes do domínio
+        run: node --test "test/*.test.js"
+
+      # Mesma versão do esbuild usada para gerar o site/ versionado; minificadores diferentes geram arquivos diferentes.
+      - name: Instalar esbuild
+        run: |
+          npm install --prefix "$RUNNER_TEMP/esbuild" --no-save esbuild@0.28.2
+          mkdir -p src/arara3d/node_modules/.bin
+          ln -s "$RUNNER_TEMP/esbuild/node_modules/esbuild/bin/esbuild" src/arara3d/node_modules/.bin/esbuild
+
+      - name: Conferir se site/ está atualizada em relação a src/
+        run: |
+          python3 scripts/build.py
+          if [ -n "$(git status --porcelain --untracked-files=all -- site/)" ]; then
+            git status --short -- site/
+            echo "::error::site/ está desatualizada. Rode 'python3 scripts/build.py' e faça commit da pasta site/."
+            exit 1
+          fi
