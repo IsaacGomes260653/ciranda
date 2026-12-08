@@ -1,5 +1,7 @@
 # Ciranda
 
+[![CI](https://github.com/IsaacGomes260653/ciranda/actions/workflows/ci.yml/badge.svg)](https://github.com/IsaacGomes260653/ciranda/actions/workflows/ci.yml)
+
 Brechó online em que cada peça mostra quantas voltas já deu e quanto de água e carbono deixou de ser gasto.
 Tem catálogo com arara 3D, sacola, reserva, Pix simulado, consignação e programa de pontos, tudo rodando no navegador.
 
