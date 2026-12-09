@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/IsaacGomes260653/ciranda/main/.github/banner-mobile.svg">
-    <img src="https://raw.githubusercontent.com/IsaacGomes260653/ciranda/main/.github/banner.svg" alt="Ciranda, trabalho em grupo do UniCEUB 2026: brechó online que mostra quanta água e carbono cada peça poupa a cada nova volta. Feito com JavaScript, React e three.js">
+    <img src="https://raw.githubusercontent.com/IsaacGomes260653/ciranda/main/.github/banner.svg" alt="Ciranda, trabalho em grupo de Análise e Projeto de Sistemas no UniCEUB: brechó online que mostra quanta água e carbono cada peça poupa a cada nova volta. Feito com JavaScript, React e three.js">
   </picture>
 </p>
 
