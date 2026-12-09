@@ -1,34 +1,45 @@
-# Ciranda
+<p align="center">
+  <picture>
+    <source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/IsaacGomes260653/ciranda/main/.github/banner-mobile.svg">
+    <img src="https://raw.githubusercontent.com/IsaacGomes260653/ciranda/main/.github/banner.svg" alt="Ciranda, trabalho em grupo de Análise e Projeto de Sistemas no UniCEUB: brechó online que mostra quanta água e carbono cada peça poupa a cada nova volta. Feito com JavaScript, React e three.js">
+  </picture>
+</p>
 
-[![CI](https://github.com/IsaacGomes260653/ciranda/actions/workflows/ci.yml/badge.svg)](https://github.com/IsaacGomes260653/ciranda/actions/workflows/ci.yml)
+<p align="center">
+  <b>Brechó online em que cada peça mostra quantas voltas já deu e quanto de água e carbono deixou de ser gasto.</b><br>
+  Tem catálogo com arara 3D, sacola, reserva, Pix simulado, consignação e programa de pontos, tudo rodando no navegador.<br>
+  <a href="https://ciranda-seven.vercel.app"><b>Abrir o site no ar</b></a> · versão original do grupo, publicada pelo Lucas Amaral
+</p>
 
-Brechó online em que cada peça mostra quantas voltas já deu e quanto de água e carbono deixou de ser gasto.
-Tem catálogo com arara 3D, sacola, reserva, Pix simulado, consignação e programa de pontos, tudo rodando no navegador.
+<p align="center">
+  <a href="https://github.com/IsaacGomes260653/ciranda/actions/workflows/ci.yml"><img alt="Status da CI" src="https://img.shields.io/github/actions/workflow/status/IsaacGomes260653/ciranda/ci.yml?branch=main&style=flat-square&label=CI&color=122039&labelColor=0b1324"></a>
+  <a href="https://github.com/IsaacGomes260653/ciranda/commits/main"><img alt="Data do último commit" src="https://img.shields.io/github/last-commit/IsaacGomes260653/ciranda?style=flat-square&label=%C3%BAltimo%20commit&color=122039&labelColor=0b1324"></a>
+  <img alt="Linguagem principal: JavaScript" src="https://img.shields.io/github/languages/top/IsaacGomes260653/ciranda?style=flat-square&logo=javascript&logoColor=white&color=122039&labelColor=0b1324">
+</p>
 
-**Site no ar:** https://ciranda-seven.vercel.app (versão original do grupo, publicada pelo Lucas Amaral)
+<p align="center">
+  <a href="#sobre-o-projeto">Sobre</a> ·
+  <a href="#capturas">Capturas</a> ·
+  <a href="#o-que-o-mvp-faz">O que o MVP faz</a> ·
+  <a href="#tecnologias">Tecnologias</a> ·
+  <a href="#como-rodar">Como rodar</a> ·
+  <a href="#testes">Testes</a> ·
+  <a href="#estrutura-de-pastas">Estrutura</a> ·
+  <a href="#créditos">Créditos</a> ·
+  <a href="#english-summary">English</a>
+</p>
 
 As correções e os testes deste repositório (expiração da reserva, avisos de armazenamento e versionamento dos dados) ainda não estão no site publicado.
 
-![Catálogo do Ciranda com a arara 3D](site/og.png)
-
-## Sumário
-
-- [Sobre o projeto](#sobre-o-projeto)
-- [O que o MVP faz](#o-que-o-mvp-faz)
-- [Perfis de demonstração](#perfis-de-demonstração)
-- [Tecnologias](#tecnologias)
-- [Como rodar](#como-rodar)
-- [Testes](#testes)
-- [Estrutura de pastas](#estrutura-de-pastas)
-- [Arquitetura](#arquitetura)
-- [Gerar o site de novo](#gerar-o-site-de-novo)
-- [Deploy](#deploy)
-- [Créditos](#créditos)
-- [English summary](#english-summary)
-
 ## Sobre o projeto
 
-Projeto desenvolvido em grupo na disciplina **Análise e Projeto de Sistemas** do UniCEUB (Ciência da Computação, 2026.2). O MVP põe em prática os casos de uso, as regras de negócio e os diagramas de sequência da disciplina. O painel "Bastidores" mostra, em tempo real, as mensagens entre fronteira, controle e entidades.
+Projeto desenvolvido em grupo na disciplina **Análise e Projeto de Sistemas** do UniCEUB (Ciência da Computação, 2026.2). O MVP põe em prática os casos de uso, as regras de negócio e os diagramas de sequência da disciplina. O painel “Bastidores” mostra, em tempo real, as mensagens entre fronteira, controle e entidades.
+
+## Capturas
+
+<p align="center">
+  <img src="site/og.png" width="720" height="378" alt="Catálogo do Ciranda: faixa amarela avisando que é um MVP acadêmico e que Pix e entrega são simulados, menu com Catálogo, Pedidos, Impacto e Sacola, o título Roupa boa não acaba. Ela dá voltas., o selo de 16 peças na roda e a arara 3D com dez peças penduradas">
+</p>
 
 ## O que o MVP faz
 
@@ -38,11 +49,11 @@ Projeto desenvolvido em grupo na disciplina **Análise e Projeto de Sistemas** d
 - Linha do tempo do pedido, etiqueta e rastreio (simulados).
 - Consignação: o fornecedor publica, a administradora aprova e o repasse é calculado.
 - Impacto ambiental por peça e programa de pontos.
-- Painel "Bastidores": mostra as mensagens entre fronteira, controle e entidades na ordem em que acontecem, como no diagrama de sequência.
+- Painel “Bastidores”: mostra as mensagens entre fronteira, controle e entidades na ordem em que acontecem, como no diagrama de sequência.
 
 Pix, entrega e banco de dados são simulados no navegador. Nenhuma compra é real. Os dados ficam no `localStorage` de quem acessa.
 
-## Perfis de demonstração
+### Perfis de demonstração
 
 | Perfil | E-mail | Senha |
 | --- | --- | --- |
@@ -63,6 +74,10 @@ São contas fictícias, só para demonstração. No rodapé do site há um botã
 | Empacotamento | esbuild (arara 3D) e um script Python que monta o site |
 | Persistência | `localStorage` do navegador |
 | Hospedagem | Vercel (site estático) |
+
+## Como funciona
+
+Camadas de fronteira (telas), controle (módulos de negócio) e entidades, com persistência em `localStorage`. A finalização do pedido passa por uma Fachada (`FachadaDeCompra`), que coordena Pedidos, Catálogo, Pontos, Pagamento e Consignação para que a tela não precise conhecer a ordem das operações.
 
 ## Como rodar
 
@@ -96,6 +111,22 @@ Eles carregam `src/app/dominio.js` num contexto isolado do Node, com `localStora
 
 O [CI](.github/workflows/ci.yml) roda os testes a cada push e pull request e confere se `site/` está atualizada em relação a `src/`. Se mudar algo em `src/`, rode `python3 scripts/build.py` e faça commit da pasta `site/` junto.
 
+## Gerar o site de novo
+
+```sh
+python3 scripts/build.py
+```
+
+O script junta os arquivos de `src/`, minifica (se o esbuild estiver instalado em `src/arara3d/node_modules`) e grava `site/`.
+
+As fotos das peças de demonstração já vêm renderizadas em `src/estatico/fotos/`, para o site funcionar mesmo em navegador sem WebGL. Se mudar as peças ou os modelos 3D, gere as fotos de novo com `python3 scripts/fotos.py` e rode o build outra vez.
+
+Para recompilar a arara 3D, veja [`src/arara3d/README.md`](src/arara3d/README.md).
+
+## Deploy
+
+O `vercel.json` da raiz já aponta a pasta `site/` como saída e configura cache e cabeçalhos. Na Vercel, importe o repositório com framework “Other” e sem comando de build. Em outro serviço de site estático, publique a pasta `site/`.
+
 ## Estrutura de pastas
 
 ```
@@ -115,26 +146,6 @@ test/            testes do domínio (node:test)
 marca/           logo e símbolo
 vercel.json      configuração de deploy, cache e cabeçalhos
 ```
-
-## Arquitetura
-
-Camadas de fronteira (telas), controle (módulos de negócio) e entidades, com persistência em `localStorage`. A finalização do pedido passa por uma Fachada (`FachadaDeCompra`), que coordena Pedidos, Catálogo, Pontos, Pagamento e Consignação para que a tela não precise conhecer a ordem das operações.
-
-## Gerar o site de novo
-
-```sh
-python3 scripts/build.py
-```
-
-O script junta os arquivos de `src/`, minifica (se o esbuild estiver instalado em `src/arara3d/node_modules`) e grava `site/`.
-
-As fotos das peças de demonstração já vêm renderizadas em `src/estatico/fotos/`, para o site funcionar mesmo em navegador sem WebGL. Se mudar as peças ou os modelos 3D, gere as fotos de novo com `python3 scripts/fotos.py` e rode o build outra vez.
-
-Para recompilar a arara 3D, veja [`src/arara3d/README.md`](src/arara3d/README.md).
-
-## Deploy
-
-O `vercel.json` da raiz já aponta a pasta `site/` como saída e configura cache e cabeçalhos. Na Vercel, importe o repositório com framework "Other" e sem comando de build. Em outro serviço de site estático, publique a pasta `site/`.
 
 ## Créditos
 
@@ -156,6 +167,8 @@ Esta é uma cópia publicada por Isaac Gomes de Moraes ([@IsaacGomes260653](http
 - Fontes: Bricolage Grotesque, Hanken Grotesk e DM Mono (SIL Open Font License).
 
 Projeto acadêmico do grupo Ciranda, UniCEUB, 2026.
+
+---
 
 ## English summary
 
